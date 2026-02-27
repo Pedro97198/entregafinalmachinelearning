@@ -24,3 +24,26 @@ Paralelamente a la evaluación de las soluciones de los participantes, quién no
 
 Evaluation
 **Meta** El objetivo de la tarea a realizar es la predicción con 3 horas de adelanto del número de bicicletas disponibles en las estaciones de test. **Métrica** La puntuación obtenida se evaluará a partir del Error Absoluto Medio (MAE) comparando la estimación dada por el participante y la solución real. **Formato de archivo de envío** Debes enviar un archivo *csv* con solo 2 columnas (Id y predicción). La primera columna coincide con la columna "Id" de los ficheros `sample_submission*.csv` que se proporcionan. El envío mostrará un error si el formato o el número de filas/columnas no se cumple.
+## Solución propuesta en Python
+
+Se ha añadido el script `solve_challenge.py` que entrena un modelo de regresión lineal regularizada (ridge) y genera `submission.csv` con el formato esperado.
+
+### Datos utilizados
+El script usa **todos los ficheros de datos del repositorio** para construir y validar la predicción:
+
+- `trainingStations.csv`: entrenamiento principal.
+- `deployStations.csv`: validación intermedia y entrenamiento final junto con training.
+- `testStations.csv`: conjunto sobre el que se predice.
+- `Stations_DistanceMatrix.csv`: cálculo de un prior espacial por estación y franja semanal (`weekhour`).
+- `sample_submission_with_zeros.csv`: plantilla para mantener el orden exacto de IDs en el fichero final.
+
+### Ejecución
+
+```bash
+python solve_challenge.py
+```
+
+Salida esperada:
+
+- Muestra MAE en `deployStations.csv` entrenando solo con `trainingStations.csv`.
+- Crea `submission.csv` con dos columnas: `Id,bikes`.
